@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Шинэбаяр Даваасүрэн — Full-stack программист | CV</title>
+<title>Д.Шинэбаяр — Full-stack программист | CV</title>
 <meta name="claude:search" content="Interactive 3D LEGO-style portfolio where you drive a toy car around a brick world to stations for bio, skills, experience, projects, live systems and contact. Opens on a CV cover with name, stats and skills, with a plain list view. Everything you hit topples over and rebuilds itself. Mongolian-language CV game, three.js driving portfolio.">
-<meta name="description" content="Шинэбаяр Даваасүрэн — программистын 3D танилцуулга: намтар, ур чадвар, төслүүд, онлайн сайтууд.">
-<meta property="og:title" content="Шинэбаяр Даваасүрэн — Full-stack программист | CV">
+<meta name="description" content="Д.Шинэбаяр — программистын 3D танилцуулга: намтар, ур чадвар, төслүүд, онлайн сайтууд.">
+<meta property="og:title" content="Д.Шинэбаяр — Full-stack программист | CV">
 <meta property="og:description" content="Намтар, ур чадвар, туршлага, төслүүд — 3D ертөнцөөр аялж эсвэл жагсаалтаар танилцаарай.">
 <meta property="og:url" content="https://shinebayar21.github.io/taniltsuulga2/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -196,7 +196,7 @@
 <canvas id="c"></canvas>
 
 <div id="hud">
-  <h1>ШИНЭБАЯР ДАВААСҮРЭН · CV</h1>
+  <h1>Д.ШИНЭБАЯР · CV</h1>
   <div id="chips"></div>
   <div id="score"></div>
   <div id="winBanner">★ Та бүх бүсэд зочиллоо — одоо ажил хийлгэхээ л шийдэх үлдлээ! 😎 ★</div>
@@ -208,7 +208,7 @@
   <div class="cv">
     <div>
       <div class="role">Full-stack программист · Улаанбаатар</div>
-      <h2>Шинэбаяр Даваасүрэн</h2>
+      <h2>Д.Шинэбаяр</h2>
       <p class="lead">2020 оноос хойш программист. Бизнесийн дотоод систем, касс / POS, вэб, мобайл апп, тоглоом, 3D — санаанаас эхлээд серверт байршуулж, ажиллуулах хүртэл бүгдийг нь өөрөө хийдэг.</p>
     </div>
     <div class="stats">
@@ -264,7 +264,7 @@ const CV_DATA = {
   A: {
     title: "НАМТАР", color: "#e3000b", label: "Намтар",
     html: `
-      <p>Сайн уу, би <strong>Шинэбаяр Даваасүрэн</strong> 👋</p>
+      <p>Сайн уу, би <strong>Д.Шинэбаяр</strong> 👋</p>
       <p>Миний хамгийн том давуу тал — <strong>сурах хурд</strong>. Шинэ хэл, шинэ технологи, танил бус систем... юу ч байсан хамаагүй, сурчихаад л ажлаа хийчихдэг.</p>
       <p>2020 оноос хойш программистаар тасралтгүй хөгжиж байгаа бөгөөд ажил хоорондын завсарлагааг ч сул өнгөрөөдөггүй — гэртээ өөрийн төслүүдээ хийж, ур чадвараа үргэлж ирлэж байдаг.</p>
       <p>Таны өмнө байгаа энэ LEGO ертөнц ч гэсэн тэр сониуч зангийн минь нэг жишээ 🧱</p>`
@@ -1163,7 +1163,7 @@ function closeModal() {
   modalOpen = false;
 }
 function openAll() {
-  document.getElementById('modalTitle').textContent = 'ШИНЭБАЯР ДАВААСҮРЭН — CV';
+  document.getElementById('modalTitle').textContent = 'Д.ШИНЭБАЯР — CV';
   document.getElementById('modalBody').innerHTML = Object.values(CV_DATA).map(d =>
     `<div class="allSec" style="--modal-color:${d.color}"><h4 style="color:${d.color}">${d.title}</h4>${d.html}</div>`).join('');
   modal.style.setProperty('--modal-color', '#e3000b');

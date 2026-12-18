@@ -3,7 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Шинэбаяр Даваасүрэн — LEGO 3D Танилцуулга</title>
+<title>Шинэбаяр Даваасүрэн — Full-stack программист | CV</title>
+<meta name="claude:search" content="Interactive 3D LEGO-style portfolio where you drive a toy car around a brick world to stations for bio, skills, experience, projects, live systems and contact. Opens on a CV cover with name, stats and skills, with a plain list view. Everything you hit topples over and rebuilds itself. Mongolian-language CV game, three.js driving portfolio.">
+<meta name="description" content="Шинэбаяр Даваасүрэн — программистын 3D танилцуулга: намтар, ур чадвар, төслүүд, онлайн сайтууд.">
+<meta property="og:title" content="Шинэбаяр Даваасүрэн — Full-stack программист | CV">
+<meta property="og:description" content="Намтар, ур чадвар, туршлага, төслүүд — 3D ертөнцөөр аялж эсвэл жагсаалтаар танилцаарай.">
+<meta property="og:url" content="https://shinebayar21.github.io/taniltsuulga2/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700;900&display=swap&subset=cyrillic" rel="stylesheet">
 <style>
@@ -48,34 +53,51 @@
 
   /* intro */
   #intro {
-    position: fixed; inset: 0;
-    background: linear-gradient(180deg, #4fc3f7, #0288d1);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    z-index: 100; text-align: center; padding: 20px;
+    position: fixed; inset: 0; overflow-y: auto;
+    background: linear-gradient(135deg, rgba(8,28,52,.93) 0%, rgba(8,28,52,.82) 55%, rgba(2,119,189,.55) 100%);
+    backdrop-filter: blur(2px);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 100; padding: 24px 18px;
   }
-  #intro h2 {
-    font-weight: 900; letter-spacing: 3px; margin-bottom: 18px; font-size: clamp(22px,5vw,40px);
-    color: #fff; text-shadow: 0 3px 0 #c62828, 0 6px 12px rgba(0,0,0,.3);
-    background: #e3000b; padding: 12px 30px; border-radius: 14px;
-    box-shadow: 0 6px 0 #9e0008, 0 12px 24px rgba(0,0,0,.3);
-    animation: floaty 3s ease-in-out infinite;
+  .cv { width: 100%; max-width: 980px; color: #fff; display: grid; gap: 22px; }
+  .cv .role { font-size: 15px; font-weight: 700; color: #ffd500; }
+  .cv h2 { font-size: clamp(34px, 6.4vw, 64px); line-height: 1.02; font-weight: 900; margin: 6px 0 14px; }
+  .cv .lead { font-size: clamp(16px, 2vw, 19px); line-height: 1.6; max-width: 680px; color: #dbe8f5; }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 720px; }
+  .stat { background: rgba(255,255,255,.08); border-radius: 12px; padding: 12px 16px; border-left: 5px solid var(--c); }
+  .stat b { display: block; font-size: clamp(24px, 4vw, 36px); line-height: 1.1; font-weight: 900; }
+  .stat span { font-size: 13px; color: #c3d4e6; }
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; max-width: 800px; }
+  .tags span { background: rgba(255,255,255,.12); padding: 5px 11px; border-radius: 8px; font-size: 13px; font-weight: 700; }
+  .acts { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  #startBtn, #listBtn2 {
+    border: none; font-family: inherit; font-weight: 900; font-size: 16px;
+    padding: 15px 26px; border-radius: 12px; cursor: pointer; min-height: 48px;
   }
-  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-  #intro p { font-size: 15px; line-height: 1.9; color: #fff; max-width: 460px; text-shadow: 0 1px 3px rgba(0,0,0,.3); }
-  #startBtn {
-    margin-top: 28px; background: #ffd500; color: #5d4400;
-    border: none; font-family: inherit; font-weight: 900; font-size: 17px; letter-spacing: 3px;
-    padding: 15px 46px; border-radius: 12px; cursor: pointer;
-    box-shadow: 0 6px 0 #c7a600, 0 12px 20px rgba(0,0,0,.25);
-    animation: pulse 1.8s ease-in-out infinite;
+  #startBtn { background: #ffd500; color: #3d2f00; box-shadow: 0 5px 0 #c7a600; }
+  #listBtn2 { background: #fff; color: #0b3a66; box-shadow: 0 5px 0 rgba(0,0,0,.3); }
+  #startBtn:active, #listBtn2:active { transform: translateY(4px); box-shadow: none; }
+  #startBtn:focus-visible, #listBtn2:focus-visible { outline: 3px solid #4fc3f7; outline-offset: 3px; }
+  .cv .keys { font-size: 13px; color: #9fb6cc; line-height: 1.7; }
+  @media (max-width: 560px) { .stats { grid-template-columns: 1fr 1fr; } .stat:last-child { grid-column: span 2; } }
+  #listBtn {
+    position: fixed; top: 14px; right: 66px; z-index: 30; background: #fff; border: none;
+    border-radius: 50%; width: 44px; height: 44px; font-size: 18px; cursor: pointer;
+    box-shadow: 0 3px 0 rgba(0,0,0,.2);
   }
-  #startBtn:active { transform: translateY(4px); box-shadow: 0 2px 0 #c7a600; }
-  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+  #map {
+    position: fixed; top: 12px; left: 12px; z-index: 15; width: 132px; height: 132px;
+    border-radius: 50%; background: rgba(20,50,30,.55); border: 4px solid #fff;
+    box-shadow: 0 4px 0 rgba(0,0,0,.2); pointer-events: none;
+  }
+  @media (max-width: 600px) { #map { width: 92px; height: 92px; top: 70px; } }
+  .allSec { margin-bottom: 22px; }
+  .allSec h4 { font-size: 18px; letter-spacing: 2px; margin-bottom: 6px; }
 
   /* modal */
   #overlay {
     position: fixed; inset: 0; background: rgba(20,40,70,.55); backdrop-filter: blur(3px);
-    display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px;
+    display: none; align-items: center; justify-content: center; z-index: 120; padding: 16px;
   }
   #overlay.open { display: flex; }
   #modal {
@@ -94,6 +116,16 @@
   #modal .content a { color: #0277bd; }
   #modalClose { position: absolute; top: 12px; right: 16px; background: none; border: none; color: #888; font-size: 22px; cursor: pointer; }
   #modal .hint { margin-top: 16px; font-size: 11px; opacity: .5; }
+  .sites { display: grid; gap: 8px; margin-top: 12px; }
+  #modal .content a.site {
+    display: block; text-decoration: none; color: #333; background: #fff;
+    border-left: 6px solid var(--modal-color); border-radius: 10px; padding: 9px 14px;
+    box-shadow: 0 3px 0 rgba(0,0,0,.12); transition: transform .15s;
+  }
+  #modal .content a.site:hover { transform: translateX(4px); }
+  a.site b { display: block; color: var(--modal-color); font-size: 15px; }
+  a.site span { font-size: 13px; color: #555; }
+  #score { margin-top: 8px; font-size: 12px; font-weight: 700; color: #fff; background: rgba(20,30,50,.55); padding: 3px 12px; border-radius: 8px; display: none; }
 
   /* touch controls */
   #controls {
@@ -153,21 +185,38 @@
 <canvas id="c"></canvas>
 
 <div id="hud">
-  <h1>ШИНЭБАЯР ТАНИЛЦУУЛГА</h1>
+  <h1>ШИНЭБАЯР ДАВААСҮРЭН · CV</h1>
   <div id="chips"></div>
+  <div id="score"></div>
   <div id="winBanner">★ Та бүх бүсэд зочиллоо — одоо ажил хийлгэхээ л шийдэх үлдлээ! 😎 ★</div>
 </div>
 
 <button id="soundBtn" title="Дуу">🔊</button>
 
 <div id="intro">
-  <h2>🧱 LEGO 3D ТАНИЛЦУУЛГА</h2>
-  <p>LEGO хотын дундуур машинаа жолоодоод<br>өнгөт бүсүүд рүү очоорой.<br>
-  Бүс бүр миний тухай нэг түүх өгүүлнэ.<br><br>
-  ⌨️ Сум / WASD — жолоодох · 📱 Утсан дээр — дэлгэцийн товчнууд<br>
-  🔄 Space (эсвэл доорх товч) — машинаа солих</p>
-  <button id="startBtn">ЭХЛЭХ</button>
+  <div class="cv">
+    <div>
+      <div class="role">Full-stack программист · Улаанбаатар</div>
+      <h2>Шинэбаяр Даваасүрэн</h2>
+      <p class="lead">2020 оноос хойш программист. Бизнесийн дотоод систем, касс / POS, вэб, мобайл апп, тоглоом, 3D — санаанаас эхлээд серверт байршуулж, ажиллуулах хүртэл бүгдийг нь өөрөө хийдэг.</p>
+    </div>
+    <div class="stats">
+      <div class="stat" style="--c:#ffd500"><b>2020</b><span>оноос хойш программист</span></div>
+      <div class="stat" style="--c:#4fc3f7"><b>12</b><span>одоо ажиллаж буй систем</span></div>
+      <div class="stat" style="--c:#e3000b"><b>Full-stack</b><span>вэб, апп, сервер, 3D — бүгдийг</span></div>
+    </div>
+    <div class="tags">
+      <span>JavaScript / TypeScript</span><span>Node.js</span><span>React / Next.js</span><span>Python</span><span>C++</span><span>Java</span><span>SQL</span><span>Docker</span><span>Linux</span><span>Flutter / Android</span><span>Unity</span><span>Blender</span><span>QPay</span><span>AI</span>
+    </div>
+    <div class="acts">
+      <button id="startBtn">🚗 3D ертөнцөөр аялж танилцах</button>
+      <button id="listBtn2">📋 CV-г жагсаалтаар үзэх</button>
+    </div>
+    <div class="keys">3D горимд: Сум / WASD — жолоодох · Shift — турбо · Space — машин солих · утсан дээр дэлгэцийн товч. Өнгөт өртөө бүр — намтар, ур чадвар, туршлага, төслүүд, системүүд, холбоо барих. Замд тааралдсан бүхнийг мөргөж унагаж болно.</div>
+  </div>
 </div>
+<button id="listBtn" title="Бүх мэдээлэл жагсаалтаар">📋</button>
+<canvas id="map" width="264" height="264"></canvas>
 
 <div id="overlay">
   <div id="modal">
@@ -189,7 +238,7 @@
   </div>
 </div>
 
-<div id="help">Сум / WASD — жолоодох · Space — машин солих · Өнгөт бүс рүү очиж мэдээлэл үзнэ</div>
+<div id="help">Сум / WASD — жолоодох · Shift — турбо · Space — машин солих · Өнгөт бүс рүү очиж мэдээлэл үзнэ · 📋 — жагсаалт</div>
 <div id="carName"></div>
 <button id="swapBtn">🔄 Машин солих</button>
 
@@ -212,6 +261,12 @@ const CV_DATA = {
     html: `
       <h3>💻 Программчлал — хязгааргүй</h3>
       <ul><li>Ямар ч хэл: JavaScript, TypeScript, Python, Java, C#, PHP, Go... нэрлэсэн бүхэн дээр ажиллана</li><li>Ямар ч өгөгдлийн сан: MySQL, PostgreSQL, MongoDB, Oracle — SQL ч бай, NoSQL ч бай, бүгд</li><li>Шинэ framework, шинэ технологи — ямар ч асуудалгүй, шууд ажиллаад явна</li></ul>
+      <h3>🎨 3D, тоглоом, видео</h3>
+      <ul><li><strong>Blender</strong> — 3D загвар, анимэйшн, сурталчилгааны видео (reel) бүтээх</li><li>Three.js — вэб дээрх 3D (яг энэ танилцуулга шиг), Unity — тоглоом, AR</li></ul>
+      <h3>🛠 Сервер ба DevOps</h3>
+      <ul><li>Linux, Docker, Nginx / Caddy, Cloudflare — сайтаа өөрөө байршуулж, ажиллуулж, хамгаалдаг</li><li>Төлбөрийн интеграц: QPay, Wire, крипто (USDT)</li></ul>
+      <h3>📱 Апп</h3>
+      <ul><li>Android, Flutter, Electron (Windows апп)</li></ul>
       <h3>🤖 AI — миний хүчирхэг зэвсэг</h3>
       <ul><li>AI хэрэгслүүдийг ажилдаа маш сайн ашиглаж, бүтээмжээ хэд дахин өсгөдөг</li></ul>
       <h3>🤝 Харилцаа</h3>
@@ -245,7 +300,32 @@ const CV_DATA = {
       <p>M Bank-д банкны системийн хөгжүүлэлтэд оролцсон.</p>
       <h3>📱 Утасны аппликейшнууд</h3>
       <p>Хөзрийн тоглоом, зээлийн апп зэрэг олон төрлийн мобайл апп.</p>
-      <p><em>...мөн эдгээрээс гадна арвин том жижиг төсөл бий.</em></p>`
+      <h3>🎮 Тоглоом ба 3D</h3>
+      <p>WoW 3.3.5a Монгол сервер (C++ AzerothCore) — сервер, launcher, addon, вэб бүгдийг нь; Unity дээр утасны AR laser tag тоглоом; Blender дээр хятад хэлний сургалтын Facebook reel-үүд.</p>
+      <h3>🧾 Касс, POS</h3>
+      <p>Баар, клубт зориулсан POS систем — ПИН нэвтрэлт, ажилтны цалин, өдрийн тайлан.</p>
+      <h3>🎤 Бусад</h3>
+      <p>Караоке апп (Flutter + Rust сервер), дуунаас караоке видео гаргагч (локал AI), алтны арилжааны бот (Python), Windows апп (Electron).</p>
+      <p><em>...мөн эдгээрээс гадна арвин том жижиг төсөл бий. Ажиллаж буй системүүдийг <strong>«Системүүд»</strong> бүсээс үзээрэй.</em></p>`
+  },
+  W: {
+    title: "АЖИЛЛАЖ БУЙ СИСТЕМҮҮД", color: "#00897b", label: "Системүүд",
+    html: `
+      <p>Миний хийсэн, яг одоо <strong>ажиллаж байгаа</strong> системүүд. Эдгээр нь зөвхөн нүүр сайт биш — ард нь <strong>бүхэл бүтэн дотоод систем</strong> (админ, тайлан, төлбөр, хэрэглэгчийн удирдлага) болон <strong>аппликейшнтэйгээ</strong> хамт. Дарж үзээрэй:</p>
+      <div class="sites">${[
+        ['candypos.mn', 'https://candypos.mn/', 'Баар, караоке, салонд зориулсан касс, цаг захиалгын систем + касс аппликейшн, QPay, eBarimt'],
+        ['service.candypos.mn', 'https://service.candypos.mn/', 'CandyPOS-ийн дотоод үйлчилгээ, удирдлагын систем'],
+        ['manduul.mn', 'https://manduul.mn/', 'СӨХ-ийн цогц систем + аппликейшн: төлбөр, тайлан, ухаалаг зогсоол, локкер'],
+        ['mglbar.mn', 'https://www.mglbar.mn/', 'Монголын хуульчдын холбоо — хуульчдын мэдээлэл, харилцааны нэгдсэн дотоод систем'],
+        ['medsoft.care', 'https://www.medsoft.care/', 'Medsoft — эмнэлгийн програм хангамж, гар утасны апп'],
+        ['world-war.win', 'https://world-war.win/', 'WoW 3.3.5a Монгол сервер — тоглоомын сервер, бүртгэл, launcher апп, крипто төлбөр'],
+        ['world-movie.win', 'https://world-movie.win/', 'Онлайн кино үзэх сайт'],
+        ['goldprint.trade', 'https://goldprint.trade/', 'Алтны order flow график — захиалгын систем, Windows апп'],
+        ['saruul.store', 'https://saruul.store/', 'Онлайн дэлгүүр + захиалгын систем, QPay / Wire төлбөр'],
+        ['altvault.uk', 'https://altvault.uk/', 'Пүүзний онлайн дэлгүүр + админ систем'],
+        ['hanz-academy.win', 'https://hanz-academy.win/', 'Хятад хэлний онлайн сургалтын систем (HSK 1–4)'],
+        ['moncement.mn', 'https://moncement.mn/', 'Монцемент — компанийн сайт, бүтээгдэхүүн, худалдан авалт, дуудлага худалдааны систем']
+      ].map(([d, u, t]) => `<a class="site" href="${u}" target="_blank" rel="noopener"><b>${d}</b><span>${t}</span></a>`).join('')}</div>`
   },
   C: {
     title: "ХОЛБОО БАРИХ", color: "#7b1fa2", label: "Холбоо",
@@ -261,7 +341,8 @@ const ZONES = [
   { key: 'S', x:  60, z: -20 },
   { key: 'E', x:  45, z:  50 },
   { key: 'P', x: -45, z:  50 },
-  { key: 'C', x: -60, z: -20 }
+  { key: 'C', x: -60, z: -20 },
+  { key: 'W', x:   0, z:  80 }
 ];
 const ZONE_R = 9;
 const WORLD_R = 110;
@@ -398,10 +479,10 @@ function legoHouse(x, z, color, scale) {
   const door = new THREE.Mesh(new THREE.BoxGeometry(w * 0.2, h * 0.45, 0.4), plastic(LEGO.brown));
   door.position.set(0, h * 0.22, d / 2 + 0.1);
   g.add(door);
-  g.position.set(x, 0, z);
   g.rotation.y = Math.atan2(-x, -z); /* төв рүү харна */
-  scene.add(g);
   solids.push({ x, z, r: 7 * scale });
+  /* хүнд — мөргөвөл хөмөрч унана */
+  addProp(g, x, z, 6 * scale, { heavy: true, keepRot: true, halfW: 4.5 * scale });
 }
 {
   const houseColors = [LEGO.red, LEGO.yellow, LEGO.blue, LEGO.white, LEGO.orange];
@@ -435,9 +516,8 @@ function legoTree(x, z) {
   const stud = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.5, 10), plastic(LEGO.green));
   stud.position.y = 9.2;
   g.add(stud);
-  g.position.set(x, 0, z);
-  scene.add(g);
   solids.push({ x, z, r: 2.2 });
+  addProp(g, x, z, 2.2, { heavy: true, halfW: 1.2 });
 }
 {
   let placed = 0, guard = 0;
@@ -454,11 +534,92 @@ function legoTree(x, z) {
 }
 
 /* ════ хөнгөн эд зүйлс — мөргөвөл бодитоор унана ════ */
-function addProp(g, x, z, r) {
-  g.position.set(x, 0, z);
-  g.rotation.y = Math.random() * Math.PI * 2;
+/* opts: heavy (хөмрөнө), keepRot, halfW, y (агаарт байгаа бол), noHit, floor */
+function addProp(g, x, z, r, opts) {
+  opts = opts || {};
+  g.position.set(x, opts.y || 0, z);
+  if (!opts.keepRot) g.rotation.y = Math.random() * Math.PI * 2;
   scene.add(g);
-  props.push({ g, r, knocked: false, vx: 0, vy: 0, vz: 0, ax: 0, ay: 0, az: 0 });
+  const p = {
+    g, r, knocked: false, settled: false, settleT: 0,
+    heavy: !!opts.heavy, halfW: opts.halfW || r * 0.6, noHit: !!opts.noHit,
+    floor: opts.floor || 0, links: [],
+    homePos: g.position.clone(), homeQuat: g.quaternion.clone(),
+    vx: 0, vy: 0, vz: 0, ax: 0, ay: 0, az: 0
+  };
+  props.push(p);
+  return p;
+}
+let knockedCount = 0;
+function knockProp(p, dx, dz, k) {
+  if (p.knocked) return;
+  p.knocked = true; p.settled = false;
+  knockedCount++;
+  const d = Math.hypot(dx, dz) || 1;
+  dx /= d; dz /= d;
+  if (p.heavy) {
+    /* ирмэгээ тойрон хөмрөнө */
+    p.fallDir = new THREE.Vector3(dx, 0, dz);
+    p.fallAng = 0;
+    p.fallVel = 0.02 + k * 0.05;
+    p.baseQuat = p.g.quaternion.clone();
+    p.basePos = p.g.position.clone();
+  } else {
+    p.vx = dx * k * 1.5 + Math.sin(heading) * speed * 0.8;
+    p.vz = dz * k * 1.5 + Math.cos(heading) * speed * 0.8;
+    p.vy = k * 1.0 + 0.08;
+    p.ax = (Math.random() - 0.5) * k * 0.8;
+    p.ay = (Math.random() - 0.5) * k * 0.8;
+    p.az = (Math.random() - 0.5) * k * 0.8;
+  }
+  for (const l of p.links) knockProp(l, dx, dz, k * 0.6);
+  if (!p.noHit) spawnDebris(p.g.position, p.heavy ? 10 : 5);
+}
+
+/* мөргөлтийн LEGO хэлтэрхий */
+const debris = [];
+{
+  const dGeo = new THREE.BoxGeometry(0.5, 0.35, 0.5);
+  const dCols = [LEGO.red, LEGO.yellow, LEGO.blue, LEGO.green, LEGO.orange, LEGO.white];
+  for (let i = 0; i < 70; i++) {
+    const m = new THREE.Mesh(dGeo, plastic(dCols[i % dCols.length]));
+    m.visible = false; m.castShadow = true;
+    m.userData = { life: 0, vx: 0, vy: 0, vz: 0 };
+    scene.add(m); debris.push(m);
+  }
+}
+let debrisIdx = 0;
+function spawnDebris(pos, n) {
+  for (let i = 0; i < n; i++) {
+    const m = debris[debrisIdx]; debrisIdx = (debrisIdx + 1) % debris.length;
+    m.position.set(pos.x + (Math.random() - 0.5) * 2, 1 + Math.random() * 2, pos.z + (Math.random() - 0.5) * 2);
+    Object.assign(m.userData, {
+      life: 1, vx: (Math.random() - 0.5) * 0.5, vy: 0.25 + Math.random() * 0.35, vz: (Math.random() - 0.5) * 0.5
+    });
+    m.scale.setScalar(1); m.visible = true;
+  }
+}
+function updateDebris() {
+  for (const m of debris) {
+    if (!m.visible) continue;
+    const u = m.userData;
+    u.life -= 0.012;
+    m.position.x += u.vx; m.position.y += u.vy; m.position.z += u.vz;
+    u.vy -= 0.022;
+    if (m.position.y < 0.18) { m.position.y = 0.18; u.vy *= -0.35; u.vx *= 0.7; u.vz *= 0.7; }
+    m.rotation.x += u.vx; m.rotation.z += u.vz;
+    if (u.life < 0.25) m.scale.setScalar(Math.max(u.life * 4, 0.01));
+    if (u.life <= 0) m.visible = false;
+  }
+}
+const _fallAxis = new THREE.Vector3(), _fallQ = new THREE.Quaternion(), _v = new THREE.Vector3();
+function resetProp(p) {
+  p.knocked = false; p.settled = false;
+  p.vx = p.vy = p.vz = p.ax = p.ay = p.az = 0;
+  p.g.position.copy(p.homePos);
+  p.g.quaternion.copy(p.homeQuat);
+  p.g.scale.set(0.05, 0.05, 0.05); /* "поп" гэж буцаж гарч ирнэ */
+  p.pop = true;
 }
 function prChair(color) {
   const g = new THREE.Group();
@@ -641,21 +802,25 @@ for (const zn of ZONES) {
   }
 
   /* LEGO хаалга (gate) */
+  /* хаалга — багана мөргөвөл дээд дам нуруутайгаа нурна */
   const pillarMat = plastic(col.getHex());
-  for (const sx of [-5.5, 5.5]) {
-    const p = new THREE.Mesh(new THREE.BoxGeometry(2, 9, 2), pillarMat);
-    p.position.set(sx, 4.5, 0);
-    p.castShadow = true;
-    g.add(p);
-    const pstud = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.5, 10), pillarMat);
-    pstud.position.set(sx, 9.25, 0);
-    g.add(pstud);
-    solids.push({ x: zn.x + sx, z: zn.z, r: 1.7 });
-  }
+  const beamG = new THREE.Group();
   const beam = new THREE.Mesh(new THREE.BoxGeometry(13, 2, 2.2), pillarMat);
-  beam.position.y = 10;
   beam.castShadow = true;
-  g.add(beam);
+  beamG.add(beam);
+  const beamP = addProp(beamG, zn.x, zn.z, 0, { keepRot: true, y: 10, floor: 1, noHit: true });
+  for (const sx of [-5.5, 5.5]) {
+    const pg = new THREE.Group();
+    const p = new THREE.Mesh(new THREE.BoxGeometry(2, 9, 2), pillarMat);
+    p.position.y = 4.5;
+    p.castShadow = true;
+    pg.add(p);
+    const pstud = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.5, 10), pillarMat);
+    pstud.position.y = 9.25;
+    pg.add(pstud);
+    const pp = addProp(pg, zn.x + sx, zn.z, 1.3, { heavy: true, keepRot: true, halfW: 1 });
+    pp.links.push(beamP);
+  }
 
   /* хөвөгч эргэлдэгч блок */
   const brick = legoBrick(col.getHex());
@@ -926,6 +1091,7 @@ const KEYMAP = {
   W: 'fwd', S: 'back', A: 'left', D: 'right',
   ц: 'fwd', ы: 'back', а: 'left', в: 'right'
 };
+KEYMAP.Shift = 'turbo';
 window.addEventListener('keydown', e => {
   if (KEYMAP[e.key]) { e.preventDefault(); keys[KEYMAP[e.key]] = true; }
   if (e.key === 'Escape') closeModal();
@@ -983,7 +1149,46 @@ function closeModal() {
   overlay.classList.remove('open');
   modalOpen = false;
 }
+function openAll() {
+  document.getElementById('modalTitle').textContent = 'ШИНЭБАЯР ДАВААСҮРЭН — CV';
+  document.getElementById('modalBody').innerHTML = Object.values(CV_DATA).map(d =>
+    `<div class="allSec" style="--modal-color:${d.color}"><h4 style="color:${d.color}">${d.title}</h4>${d.html}</div>`).join('');
+  modal.style.setProperty('--modal-color', '#e3000b');
+  overlay.classList.add('open');
+  modal.scrollTop = 0;
+  modalOpen = true;
+}
+document.getElementById('listBtn').addEventListener('click', openAll);
+document.getElementById('listBtn2').addEventListener('click', openAll);
 document.getElementById('modalClose').addEventListener('click', closeModal);
+
+/* жижиг газрын зураг */
+const mapCv = document.getElementById('map');
+const mctx = mapCv.getContext('2d');
+function drawMap() {
+  const W = mapCv.width, c = W / 2, s = (W / 2 - 10) / (WORLD_R + 6);
+  mctx.clearRect(0, 0, W, W);
+  mctx.lineCap = 'round';
+  mctx.strokeStyle = 'rgba(255,255,255,.35)'; mctx.lineWidth = 6;
+  for (const z of ZONES) { mctx.beginPath(); mctx.moveTo(c, c); mctx.lineTo(c + z.x * s, c + z.z * s); mctx.stroke(); }
+  for (const p of props) {
+    if (!p.heavy || p.r < 3) continue;
+    mctx.fillStyle = p.knocked ? 'rgba(255,255,255,.15)' : 'rgba(255,255,255,.4)';
+    mctx.fillRect(c + p.homePos.x * s - 4, c + p.homePos.z * s - 4, 8, 8);
+  }
+  for (const z of ZONES) {
+    const d = CV_DATA[z.key];
+    mctx.beginPath(); mctx.arc(c + z.x * s, c + z.z * s, 15, 0, Math.PI * 2);
+    mctx.fillStyle = d.color; mctx.fill();
+    mctx.lineWidth = 4; mctx.strokeStyle = visited.has(z.key) ? '#ffd500' : '#fff'; mctx.stroke();
+  }
+  mctx.save();
+  mctx.translate(c + car.position.x * s, c + car.position.z * s);
+  mctx.rotate(-heading + Math.PI);
+  mctx.beginPath(); mctx.moveTo(0, -16); mctx.lineTo(11, 12); mctx.lineTo(-11, 12); mctx.closePath();
+  mctx.fillStyle = '#ffd500'; mctx.fill(); mctx.lineWidth = 3; mctx.strokeStyle = '#2b2b2b'; mctx.stroke();
+  mctx.restore();
+}
 overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
 
 /* ════════════════════ хөдөлгүүрийн дуу ════════════════════ */
@@ -1088,10 +1293,11 @@ function update() {
     return;
   }
 
-  if (keys.fwd) speed += ACCEL;
+  const maxS = keys.turbo ? MAX_SPEED * 1.6 : MAX_SPEED;
+  if (keys.fwd) speed += ACCEL * (keys.turbo ? 1.6 : 1);
   if (keys.back) speed -= ACCEL * 0.7;
   speed *= 0.965;
-  speed = Math.max(-MAX_SPEED * 0.5, Math.min(MAX_SPEED, speed));
+  speed = Math.max(-MAX_SPEED * 0.5, Math.min(maxS, speed));
 
   const steer = (keys.left ? 1 : 0) - (keys.right ? 1 : 0);
   /* ухрахад жолоо жинхэнэ машин шиг урвуу эргэнэ */
@@ -1110,24 +1316,30 @@ function update() {
     speed *= 0.4;
   }
 
-  /* хатуу биет мөргөлт — машин зогсоно */
+  /* Машин юунд ч зогсохгүй — бүх юм мөргөвөл унана (байшин, мод, хаалга ч гэсэн) */
   const carR = 2.4;
-  for (const s of solids) {
-    const dx = car.position.x - s.x, dz = car.position.z - s.z;
-    const d = Math.hypot(dx, dz);
-    if (d < s.r + carR && d > 0.001) {
-      const push = s.r + carR - d;
-      car.position.x += dx / d * push;
-      car.position.z += dz / d * push;
-      if (Math.abs(speed) > 0.08) thud();
-      speed *= -0.25;
-    }
-  }
-
-  /* хөнгөн эд зүйлс — мөргөвөл унана */
+  const nowMs = performance.now();
   for (const p of props) {
+    if (p.pop) { /* дахин гарч ирэх анимэйшн */
+      const s = p.g.scale.x + (1 - p.g.scale.x) * 0.15;
+      p.g.scale.set(s, s, s);
+      if (s > 0.995) { p.g.scale.set(1, 1, 1); p.pop = false; }
+    }
     if (p.knocked) {
-      if (p.vx || p.vy || p.vz || p.ax || p.ay || p.az) {
+      if (p.heavy && !p.settled) {
+        p.fallVel += 0.006;
+        p.fallAng = Math.min(Math.PI / 2, p.fallAng + p.fallVel);
+        _fallAxis.set(p.fallDir.z, 0, -p.fallDir.x);
+        _fallQ.setFromAxisAngle(_fallAxis, p.fallAng);
+        p.g.quaternion.copy(_fallQ).multiply(p.baseQuat);
+        /* ирмэг (E) тойрон эргэнэ: pos = E + R·(base − E) */
+        _v.copy(p.fallDir).multiplyScalar(-p.halfW).applyQuaternion(_fallQ);
+        p.g.position.copy(p.basePos).addScaledVector(p.fallDir, p.halfW).add(_v);
+        if (p.fallAng >= Math.PI / 2) {
+          p.settled = true; p.settleT = nowMs;
+          if (Math.hypot(p.g.position.x - car.position.x, p.g.position.z - car.position.z) < 40) thud();
+        }
+      } else if (!p.heavy && !p.settled) {
         p.g.position.x += p.vx;
         p.g.position.z += p.vz;
         p.g.position.y += p.vy;
@@ -1135,33 +1347,40 @@ function update() {
         p.g.rotation.x += p.ax;
         p.g.rotation.y += p.ay;
         p.g.rotation.z += p.az;
-        if (p.g.position.y < 0) {
-          p.g.position.y = 0;
+        if (p.g.position.y < p.floor) {
+          p.g.position.y = p.floor;
           p.vy *= -0.3;
           p.vx *= 0.72; p.vz *= 0.72;
           p.ax *= 0.55; p.ay *= 0.55; p.az *= 0.55;
           if (Math.abs(p.vy) < 0.025) {
             p.vy = 0;
-            if (Math.hypot(p.vx, p.vz) < 0.01) { p.vx = p.vz = p.ax = p.ay = p.az = 0; }
+            if (Math.hypot(p.vx, p.vz) < 0.01) {
+              p.vx = p.vz = p.ax = p.ay = p.az = 0;
+              p.settled = true; p.settleT = nowMs;
+            }
           }
         }
       }
+      /* хэсэг хугацааны дараа, машин холдсон үед буцаад босно */
+      if (p.settled && nowMs - p.settleT > 9000 &&
+          Math.hypot(p.homePos.x - car.position.x, p.homePos.z - car.position.z) > 35 &&
+          !p.links.some(l => !l.settled) &&
+          !props.some(o => o.links.includes(p) && o.knocked && !o.settled)) {
+        resetProp(p);
+      }
       continue;
     }
+    if (p.noHit) continue;
     const dx = p.g.position.x - car.position.x, dz = p.g.position.z - car.position.z;
     const d = Math.hypot(dx, dz);
-    if (d < p.r + carR && Math.abs(speed) > 0.05) {
-      p.knocked = true;
-      const inv = 1 / (d || 1);
-      const k = Math.abs(speed);
-      p.vx = dx * inv * k * 1.5 + Math.sin(heading) * speed * 0.8;
-      p.vz = dz * inv * k * 1.5 + Math.cos(heading) * speed * 0.8;
-      p.vy = k * 1.0 + 0.08;
-      p.ax = (Math.random() - 0.5) * k * 0.8;
-      p.ay = (Math.random() - 0.5) * k * 0.8;
-      p.az = (Math.random() - 0.5) * k * 0.8;
-      speed *= 0.88;
+    if (d < p.r + carR && Math.abs(speed) > 0.03) {
+      const k = Math.max(Math.abs(speed), 0.15);
+      const sg = speed < 0 ? -1 : 1, dd = d || 1;
+      knockProp(p, dx / dd + Math.sin(heading) * sg, dz / dd + Math.cos(heading) * sg, k);
+      speed *= p.heavy ? 0.82 : 0.93; /* бага зэрэг удаашрах ч зогсохгүй */
       thud();
+      document.getElementById('score').style.display = 'inline-block';
+      document.getElementById('score').textContent = '💥 Унагаасан: ' + knockedCount;
     }
   }
 
@@ -1242,6 +1461,8 @@ window.addEventListener('resize', () => {
 
 function loop() {
   update();
+  updateDebris();
+  drawMap();
   renderer.render(scene, camera);
   requestAnimationFrame(loop);
 }

@@ -78,6 +78,10 @@
   #listBtn2 { background: #fff; color: #0b3a66; box-shadow: 0 5px 0 rgba(0,0,0,.3); }
   #startBtn:active, #listBtn2:active { transform: translateY(4px); box-shadow: none; }
   #startBtn:focus-visible, #listBtn2:focus-visible { outline: 3px solid #4fc3f7; outline-offset: 3px; }
+  .contact { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; font-size: 16px; }
+  .contact a { color: #fff; font-weight: 700; text-decoration: none; border-bottom: 2px solid #ffd500; }
+  .contact a:hover { color: #ffd500; }
+  #copyMail { background: rgba(255,255,255,.14); color: #fff; border: none; border-radius: 8px; padding: 6px 12px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; min-height: 36px; }
   .cv .keys { font-size: 13px; color: #9fb6cc; line-height: 1.7; }
   @media (max-width: 560px) { .stats { grid-template-columns: 1fr 1fr; } .stat:last-child { grid-column: span 2; } }
   #homeBtn {
@@ -219,6 +223,7 @@
       <button id="startBtn">🚗 3D ертөнцөөр аялж танилцах</button>
       <button id="listBtn2">📋 CV-г жагсаалтаар үзэх</button>
     </div>
+    <div class="contact">📧 Холбоо барих: <a href="mailto:shinebayar.davaasuren@gmail.com">shinebayar.davaasuren@gmail.com</a> <button id="copyMail" type="button">Хуулах</button> <span>📍 Улаанбаатар</span></div>
     <div class="keys">3D горимд: Сум / WASD — жолоодох · Shift — турбо · Space — машин солих · утсан дээр дэлгэцийн товч. Өнгөт өртөө бүр — намтар, ур чадвар, туршлага, төслүүд, системүүд, холбоо барих. Замд тааралдсан бүхнийг мөргөж унагаж болно.</div>
   </div>
 </div>
@@ -1270,6 +1275,12 @@ document.getElementById('startBtn').addEventListener('click', () => {
   if (!audioCtx) initAudio();
   else if (audioCtx.state === 'suspended') audioCtx.resume();
   document.getElementById('swapBtn').style.display = 'block';
+});
+document.getElementById('copyMail').addEventListener('click', e => {
+  const b = e.currentTarget;
+  navigator.clipboard.writeText('shinebayar.davaasuren@gmail.com')
+    .then(() => { b.textContent = 'Хуулагдлаа ✓'; }, () => { b.textContent = 'Хуулж чадсангүй'; })
+    .finally(() => setTimeout(() => { b.textContent = 'Хуулах'; }, 1800));
 });
 /* 3D ертөнцөөс нүүр хуудас руу буцах */
 document.getElementById('homeBtn').addEventListener('click', () => {
